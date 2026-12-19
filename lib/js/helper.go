@@ -53,7 +53,7 @@ var Parents = &Function{
 // ContainsElement ...
 var ContainsElement = &Function{
 	Name:         "containsElement",
-	Definition:   `function(e){for(var t=e;null!=t;){if(t===this)return!0;t=t.parentElement}return!1}`,
+	Definition:   `function(e){for(var t="undefined"!=typeof CSSPseudoElement&&e instanceof CSSPseudoElement?e.element:e;null!=t;){if(t===this)return!0;t=t.parentElement}return!1}`,
 	Dependencies: []*Function{},
 }
 

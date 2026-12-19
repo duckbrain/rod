@@ -105,6 +105,18 @@ func TestInteractable(t *testing.T) {
 	g.Err(el.Interactable())
 }
 
+func TestInteractableUnderOwnPseudoElement(t *testing.T) {
+	g := setup(t)
+
+	p := g.page.MustNavigate(g.srcFile("fixtures/click.html"))
+	el := p.MustElement("button")
+
+	// a ::before larger than the button, as an enlarged hit area is
+	g.E(p.AddStyleTag("", `button { position: relative } button::before { content: ""; position: absolute; inset: -20px }`))
+
+	g.True(el.MustInteractable())
+}
+
 func TestNotInteractable(t *testing.T) {
 	g := setup(t)
 
